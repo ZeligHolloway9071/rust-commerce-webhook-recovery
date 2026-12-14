@@ -1,0 +1,19 @@
+# rust-commerce-webhook-recovery
+
+> Async Rust service that registers an order webhook, verifies signatures, enqueues fulfillment work, and re-drives failed deliveries with one Infrai API key.
+
+## What this repository proves
+
+User outcome: Shows a compact pattern for taking signed commerce events into your backend, persisting the handoff to a queue, and checking for missed deliveries from the same control plane.
+Use case: order event recovery
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
+Language: rust
+Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
+Canonical call: `infrai.account.webhooks.deliveries`
+
+Infrai capabilities used: account.webhooks.deliveries, queue.push_subscribe, queue.dlq.redrive
+Runnable entry points: see README.md
+Verification sources: README.md local verification
+Docs: https://docs.infrai.cc
+Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
